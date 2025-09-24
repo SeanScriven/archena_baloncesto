@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "@mui/material/styles";
+import RootLayout from "./layouts/RootLayout";
+import CssBaseline from "@mui/material/CssBaseline";
+import Home from "./pages/Home";
+import Inscripciones from "./pages/Inscripciones";
+import theme from "./theme"; // import custom theme
 
 function App() {
+  useEffect(() => {
+    document.title = "Union Baloncesto Archena";
+  }, []);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Router>
+        <Routes>
+          {/* RootLayout wraps all pages */}
+          <Route path="/" element={<RootLayout />}>
+            <Route index element={<Home />} /> {/* Landing page */}
+            <Route path="inscripciones" element={<Inscripciones />} />
+          </Route>
+        </Routes>
+      </Router>
+    </ThemeProvider>
   );
 }
 
